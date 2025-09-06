@@ -19,7 +19,8 @@ export const webLocal = {
     ],
     format: [
         '@qavajs/console-formatter',
-        ['@qavajs/html-formatter', 'report/report.html']
+        ['@qavajs/html-formatter', 'report/report.html'],
+        ['junit', 'report/report.xml']
     ],
     memory: new Memory(),
     pageObject: new MobitruWebsite(),
@@ -27,7 +28,8 @@ export const webLocal = {
         capabilities: {
             browserName: 'chrome',
             'wdio:enforceWebDriverClassic': true
-        }
+        },
+        screenshot: ['onFail'],
     },
 }
 
@@ -65,7 +67,6 @@ export const mobitruWebDesktop = {
             }]
 
         },
-        reuseSession: false,
         screenshot: ['onFail'],
     },
     memory: new Memory(),
@@ -100,11 +101,12 @@ export const mobitruWebMobile = {
             'appium:udid': UDID,
             'mobitru:keepDevice': true
         },
-        // reuseSession: true
+        screenshot: ['onFail'],
     },
     format: [
         '@qavajs/console-formatter',
         ['junit', 'report/report.xml'],
+        ['@qavajs/html-formatter', 'report/report.html'],
     ],
     memory: new Memory(),
     pageObject: new MobitruWebsite(),
@@ -137,11 +139,12 @@ export const mobitruNativeMobile = {
             'appium:automationName': 'XCUITest',
             'mobitru:keepDevice': true,
         },
-        // reuseSession: true
+        screenshot: ['onFail'],
     },
     format: [
         '@qavajs/console-formatter',
         ['junit', 'report/report.xml'],
+        ['@qavajs/html-formatter', 'report/report.html'],
     ],
     memory: new Memory(),
     pageObject: new MobitruNativeApp(),
