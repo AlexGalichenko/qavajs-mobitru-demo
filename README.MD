@@ -7,6 +7,18 @@ https://mobitru.com/docs/
 ```bash
 npm install
 ```
+
+## Set environment variables
+Create `.env` file and set following env variables
+```dotenv
+# Mobitru API key
+MOBITRU_API_KEY=
+# Mobitru project
+MOBITRU_BILLING_UNIT=
+# UDID of device to execute tests
+MOBITRU_UDID=
+```
+
 ## Execute Tests
 Locally in browser
 ```bash
@@ -33,5 +45,5 @@ npm run test:native:mobile:mobitru
 - [features](./features) - test cases
 - [memory](./memory) - test data
 - [page_object](./page_object) - page objects
-- [step_definitions](./step_definition) - project specific step definitions
+- [step_definition](./step_definition) - project specific step definitions
 - [report](./report) - reports
