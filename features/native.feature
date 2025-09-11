@@ -1,6 +1,6 @@
+@native
 Feature: qavajs
 
-  @native
   Scenario: qavajs interacts with mobitru native application
     When I click 'Sign In With Correct User'
     And I click 'Product (Galaxy S10) > Add To Cart'
@@ -15,7 +15,6 @@ Feature: qavajs
     When I click 'Checkout > Place Order'
     Then I expect text of 'Checkout > Order Placement Message' to equal 'Order successfully placed. Please check your email.'
 
-  @native
   Scenario: qavajs interacts with mobitru native application (failed)
     When I click 'Sign In With Correct User'
     And I click 'Product (Galaxy S10) > Add To Cart'
