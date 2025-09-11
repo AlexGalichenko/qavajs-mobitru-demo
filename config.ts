@@ -1,7 +1,8 @@
 import 'dotenv/config';
 import Memory from './memory';
 import MobitruWebsite from './page_object/mobitruWebsite';
-import MobitruNativeApp from './page_object/mobitruApp';
+import MobitruNativeIOSApp from './page_object/mobitruIOSApp';
+import MobitruNativeAndroidApp from './page_object/mobitruAndroidApp';
 
 const KEY = encodeURIComponent(process.env.MOBITRU_API_KEY as string);
 const BILLING_UNIT = process.env.MOBITRU_BILLING_UNIT;
@@ -114,7 +115,7 @@ export const mobitruWebMobile = {
     defaultTimeout: 30000
 }
 
-export const mobitruNativeMobile = {
+export const mobitruNativeIOS = {
     paths: ['features/native.feature'],
     require: [
         'node_modules/@qavajs/steps-memory/index.js',
@@ -147,7 +148,45 @@ export const mobitruNativeMobile = {
         ['@qavajs/html-formatter', 'report/report.html'],
     ],
     memory: new Memory(),
-    pageObject: new MobitruNativeApp(),
+    pageObject: new MobitruNativeIOSApp(),
+    parallel: 1,
+    defaultTimeout: 30000
+}
+
+export const mobitruNativeAndroid = {
+    paths: ['features/native.feature'],
+    require: [
+        'node_modules/@qavajs/steps-memory/index.js',
+        'node_modules/@qavajs/steps-wdio/index.js',
+        'step_definition/mobitru/*.ts'
+    ],
+    browser: {
+        protocol: 'https',
+        hostname: 'app.mobitru.com',
+        headers: {
+            Authorization: `Basic ${encodedCredentials}`
+        },
+        path: '/wd/hub',
+        logLevel: 'debug',
+        port: 443,
+        timeout: {
+            present: 5000
+        },
+        capabilities: {
+            platformName: 'android',
+            'appium:udid': UDID,
+            'appium:automationName': 'UiAutomator2',
+            'mobitru:keepDevice': true,
+        },
+        screenshot: ['onFail'],
+    },
+    format: [
+        '@qavajs/console-formatter',
+        ['junit', 'report/report.xml'],
+        ['@qavajs/html-formatter', 'report/report.html'],
+    ],
+    memory: new Memory(),
+    pageObject: new MobitruNativeAndroidApp(),
     parallel: 1,
     defaultTimeout: 30000
 }

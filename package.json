@@ -6,7 +6,8 @@
     "test:web:local": "qavajs run --config config.ts --profile webLocal",
     "test:web:mobile:mobitru": "qavajs run --config config.ts --profile mobitruWebMobile",
     "test:web:desktop:mobitru": "qavajs run --config config.ts --profile mobitruWebDesktop",
-    "test:native:mobile:mobitru": "qavajs run --config config.ts --profile mobitruNativeMobile"
+    "test:native:ios:mobitru": "qavajs run --config config.ts --profile mobitruNativeIOS",
+    "test:native:android:mobitru": "qavajs run --config config.ts --profile mobitruNativeAndroid"
   },
   "dependencies": {
     "@cucumber/cucumber": "^12.2.0",
